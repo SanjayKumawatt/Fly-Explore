@@ -10,12 +10,13 @@ import GoldenTriangleTourPage from './Pages/GoldenTriangleTourPage'
 import RajasthanTourPage from './Pages/RajasthanTourPage'
 import ContactPage from './Pages/ContactPage'
 import DestinationPage from './Pages/DestinationPage'
-import BookingPage from '../../Dream Miles/src/Components/BookingPage'
+// import BookingPage from '../../Dream Miles/src/Components/BookingPage'
 import TourPackagePage from './Pages/TourPackagePage'
 import OneToThreeDayTours from './Pages/OneToThreeDayTours'
 import FourToSevenDayTours from './Pages/FourToSevenDays'
 import EightToFourteenDayTours from './Pages/EighteenDays'
 import FifteenPlusDayTours from './Pages/FifteenPlusDayTours'
+import BookingPage from './Pages/BookingPage'
 
 const App = () => {
   const router = createBrowserRouter([
