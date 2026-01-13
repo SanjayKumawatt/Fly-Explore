@@ -1,6 +1,9 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { Zap, DollarSign, Headset, CheckCircle } from 'lucide-react';
+import { 
+  Zap, DollarSign, Headset, CheckCircle, 
+  Rocket, Target, Globe, TrendingUp, Users // New Icons Imported
+} from 'lucide-react';
 
 // Images (Ensure these paths are correct in your project)
 import img1 from "../assets/hero/img1.webp";
@@ -150,6 +153,70 @@ const AboutPage = () => {
               </div>
 
             </div>
+          </div>
+
+          {/* --- [NEW] SECTION 2.5: STARTUP STORY & MISSION --- */}
+          {/* Maine ye naya section add kiya hai bina purana hataye */}
+          <div className="max-w-4xl mx-auto mb-20 space-y-12">
+
+            {/* Our Story Block */}
+            <div className="bg-blue-50 p-8 rounded-xl border-l-4 border-blue-900 shadow-sm">
+              <h3 className="text-2xl font-bold text-blue-900 mb-4 flex items-center">
+                <Rocket className="w-6 h-6 mr-3 text-orange-500" /> Our Story
+              </h3>
+              <p className="text-gray-700 leading-relaxed text-justify">
+                We started this travel tech startup to solve real-world challenges in booking, mobility, and travel management.
+                By combining technology with practical travel needs, we aim to modernize how people plan and experience travel.
+              </p>
+            </div>
+
+            {/* Mission & Vision Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Mission */}
+              <div className="p-6 bg-white border border-gray-100 rounded-xl shadow-md hover:shadow-lg transition-all hover:-translate-y-1">
+                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-4">
+                  <Target className="w-6 h-6 text-orange-600" />
+                </div>
+                <h4 className="text-xl font-bold text-gray-800 mb-2">Our Mission</h4>
+                <p className="text-gray-600 text-sm">
+                  To build reliable, scalable, and user-friendly travel technology that simplifies mobility for everyone.
+                </p>
+              </div>
+
+              {/* Vision */}
+              <div className="p-6 bg-white border border-gray-100 rounded-xl shadow-md hover:shadow-lg transition-all hover:-translate-y-1">
+                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                  <Globe className="w-6 h-6 text-blue-900" />
+                </div>
+                <h4 className="text-xl font-bold text-gray-800 mb-2">Our Vision</h4>
+                <p className="text-gray-600 text-sm">
+                  To become a trusted digital travel platform supporting travelers and operators across multiple regions.
+                </p>
+              </div>
+            </div>
+
+            {/* Startup Stage & Team */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-gray-200 pt-8">
+              <div className="flex gap-4 items-start">
+                <TrendingUp className="w-10 h-10 text-green-500 flex-shrink-0 bg-green-50 p-2 rounded-lg" />
+                <div>
+                  <h4 className="text-lg font-bold text-gray-800 mb-1">Startup Stage</h4>
+                  <p className="text-gray-600 text-sm">
+                    We are an early-stage startup actively developing our core platform and preparing for market launch.
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-4 items-start">
+                <Users className="w-10 h-10 text-blue-600 flex-shrink-0 bg-blue-50 p-2 rounded-lg" />
+                <div>
+                  <h4 className="text-lg font-bold text-gray-800 mb-1">Our Team</h4>
+                  <p className="text-gray-600 text-sm">
+                    Our team combines experience in travel operations, technology, and digital platforms.
+                  </p>
+                </div>
+              </div>
+            </div>
+
           </div>
 
           {/* --- SECTION 3: WHY CHOOSE US --- */}

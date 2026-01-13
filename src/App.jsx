@@ -17,6 +17,9 @@ import FourToSevenDayTours from './Pages/FourToSevenDays'
 import EightToFourteenDayTours from './Pages/EighteenDays'
 import FifteenPlusDayTours from './Pages/FifteenPlusDayTours'
 import BookingPage from './Pages/BookingPage'
+import ProductPage from './Pages/ProductPage'
+import TechnologyPage from './Pages/TechnologyPage'
+import RoadmapPage from './Pages/RoadmapPage'
 
 const App = () => {
   const router = createBrowserRouter([
@@ -29,6 +32,21 @@ const App = () => {
           path: "/",
           element: <Home />
         },
+        
+        {
+          path: "/product",
+          element: <ProductPage />
+        },
+        {
+          path: "/technology",
+          element: <TechnologyPage />
+        },
+        {
+          path: "/roadmap",
+          element: <RoadmapPage />
+        },
+
+        
         {
           path: "/about",
           element: <AboutPage />
@@ -53,6 +71,7 @@ const App = () => {
           path: "/contact",
           element: <ContactPage />
         },
+        
         {
           path: "/destination/:slug",
           element: <DestinationPage />

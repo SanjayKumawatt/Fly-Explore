@@ -1,56 +1,37 @@
 import React, { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react'; 
+import { Link } from 'react-router-dom'; // Link import kiya navigation ke liye
 
 import img1 from "../assets/hero/img1.webp";
 import img2 from "../assets/hero/img2.jpg";
 import img3 from "../assets/hero/img3.jpg";
 
-// स्लाइडर के लिए डमी इमेजेज
 const slides = [
-  { 
-    id: 1, 
-    url: img1
-  },
-  { 
-    id: 2, 
-    // आपकी अपलोड की गई इमेज का URL (मान लें कि इसे यहाँ इस्तेमाल किया जा सकता है)
-    // NOTE: आपको यह URL अपनी इमेज अपलोड करने के बाद खुद बदलना होगा।
-    url: img2 // कृपया इस URL को अपनी होस्ट की गई इमेज से बदलें
-  },
-  { 
-    id: 3, 
-    url: img3 
-  },
+  { id: 1, url: img1 },
+  { id: 2, url: img2 },
+  { id: 3, url: img3 },
 ];
 
 const ImageSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // स्लाइड को आगे बढ़ाना (Next Slide Function)
   const nextSlide = () => {
-    // Infinite loop logic: अगर आख़िरी स्लाइड पर हैं, तो 0 (पहली स्लाइड) पर वापस जाएँ
     setCurrentIndex((prevIndex) => (prevIndex === slides.length - 1 ? 0 : prevIndex + 1));
   };
 
-  // स्लाइड को पीछे ले जाना (Previous Slide Function)
   const prevSlide = () => {
-    // Infinite loop logic: अगर पहली स्लाइड पर हैं, तो आख़िरी स्लाइड पर जाएँ
     setCurrentIndex((prevIndex) => (prevIndex === 0 ? slides.length - 1 : prevIndex - 1));
   };
   
-  // 💡 Auto-Slide और Infinite Loop के लिए useEffect
-  // यह हुक हर 5000ms (5 सेकंड) में nextSlide को कॉल करेगा
   useEffect(() => {
-    const slideInterval = setInterval(nextSlide, 3000); 
-    
-    // कॉम्पोनेंट अनमाउंट होने पर या जब dependencies बदलती हैं, तो इंटरवल को साफ़ करें
+    const slideInterval = setInterval(nextSlide, 5000); 
     return () => clearInterval(slideInterval);
-  }, [currentIndex]); // currentIndex बदलने पर टाइमर रीसेट करें
+  }, [currentIndex]);
 
   return (
-    <div className="relative h-[60vh] md:h-[85vh] w-full overflow-hidden">
+    <div className="relative h-[60vh] md:h-[85vh] w-full overflow-hidden font-sans">
       
-      {/* Slide Images Container */}
+      {/* Slide Images */}
       <div 
         className="flex h-full transition-transform duration-700 ease-in-out"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
@@ -58,44 +39,64 @@ const ImageSlider = () => {
         {slides.map((slide) => (
           <div 
             key={slide.id} 
-            className="min-w-full h-full bg-cover bg-center"
+            className="min-w-full h-full bg-cover bg-center relative"
             style={{ backgroundImage: `url(${slide.url})` }}
-            aria-label={`Travel image slide ${slide.id}`}
-          >
-            {/* आप यहाँ स्टैटिक टेक्स्ट ओवरले जोड़ सकते हैं, अगर ज़रूरी हो */}
-            {/* <div className="absolute inset-0 bg-black/10"></div> */}
-          </div>
+          />
         ))}
       </div>
 
-      {/* Left Arrow Button */}
+      {/* --- TEXT OVERLAY SECTION --- */}
+      <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center text-center px-4 z-10">
+        <div className="max-w-4xl space-y-8 animate-fade-in-up">
+          
+          {/* Heading */}
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight drop-shadow-lg">
+            Building Smart, <span className="text-orange-500">Cloud-Powered</span> <br className="hidden md:block" />
+            Travel Experiences
+          </h1>
+
+          {/* Subheading */}
+          <p className="text-gray-200 text-sm md:text-xl md:max-w-2xl mx-auto font-medium drop-shadow-md">
+            A technology-driven travel platform simplifying booking, mobility, and trip management.
+          </p>
+
+          {/* Button - Single & Clickable */}
+          <div className="flex justify-center">
+            <Link 
+              to="/contact" 
+              className="px-10 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg border border-transparent"
+            >
+              Contact Us
+            </Link>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Navigation Arrows */}
       <button 
         onClick={prevSlide}
-        className="absolute top-1/2 left-4 transform -translate-y-1/2 p-3 bg-black/50 text-white rounded-full hover:bg-black/70 transition-colors duration-200 focus:outline-none"
-        aria-label="Previous slide"
+        className="absolute top-1/2 left-4 z-20 transform -translate-y-1/2 p-3 bg-black/30 text-white rounded-full hover:bg-black/60 transition-colors duration-200 focus:outline-none backdrop-blur-sm"
       >
         <ChevronLeft className="w-6 h-6" />
       </button>
 
-      {/* Right Arrow Button */}
       <button 
         onClick={nextSlide}
-        className="absolute top-1/2 right-4 transform -translate-y-1/2 p-3 bg-black/50 text-white rounded-full hover:bg-black/70 transition-colors duration-200 focus:outline-none"
-        aria-label="Next slide"
+        className="absolute top-1/2 right-4 z-20 transform -translate-y-1/2 p-3 bg-black/30 text-white rounded-full hover:bg-black/60 transition-colors duration-200 focus:outline-none backdrop-blur-sm"
       >
         <ChevronRight className="w-6 h-6" />
       </button>
       
-      {/* Dot Indicators */}
-      <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+      {/* Dots */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentIndex(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentIndex ? 'bg-white scale-125' : 'bg-white/50 hover:bg-white/80'
+            className={`w-3 h-3 rounded-full transition-all duration-300 shadow-md ${
+              index === currentIndex ? 'bg-orange-500 scale-125' : 'bg-white/60 hover:bg-white'
             }`}
-            aria-label={`Go to slide ${index + 1}`}
           />
         ))}
       </div>

@@ -30,9 +30,9 @@ const companyInfo = {
 const quickLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
-  { name: "Tour By Duration", path: "/tour-by-duration" },
-  { name: "Golden Triangle Tour", path: "/golden-triangle" },
-  { name: "Rajasthan Tour", path: "/rajasthan-tour" },
+  { name: "Product", path: "/product" },
+  { name: "Technology", path: "/technology" },
+  { name: "Roadmap", path: "/roadmap" },
   { name: "Contact", path: "/contact" },
 ];
 

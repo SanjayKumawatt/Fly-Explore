@@ -15,12 +15,13 @@ const Header = () => {
     setIsOpen(false);
   };
 
+  // Updated Navigation Links (New Structure)
   const navLinks = [
     { name: 'Home', path: '/' },
+    { name: 'Product', path: '/product' },
+    { name: 'Technology', path: '/technology' },
+    { name: 'Roadmap', path: '/roadmap' },
     { name: 'About', path: '/about' },
-    { name: 'Tour By Duration', path: '/tour-by-duration' },
-    { name: 'Golden Triangle Tour', path: '/golden-triangle' },
-    { name: 'Rajasthan Tour', path: '/rajasthan-tour' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -29,10 +30,10 @@ const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           
-          {/* Logo Section */}
+          {/* Logo Section - RESTORED OLD LOGO */}
           <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
             <Link to="/" className="flex items-center gap-2" onClick={closeMenu}>
-              {/* Logo Icon Placeholder */}
+              {/* Logo Icon */}
               <div className="text-blue-900">
                 <Plane size={32} className="transform -rotate-45 text-orange-500" />
               </div>
@@ -64,7 +65,7 @@ const Header = () => {
                 }
               >
                 {link.name}
-                {/* Hover Underline Animation (Optional stylistic touch) */}
+                {/* Hover Underline Animation */}
                 <span className="absolute bottom-0 left-0 w-0 h-1 bg-red-600 transition-all duration-300 group-hover:w-full opacity-0 group-hover:opacity-100"></span>
               </NavLink>
             ))}
